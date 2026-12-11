@@ -7,8 +7,8 @@ Student.where(id: student_ids).last.email #since the emails were filtered
 # Answer: <41><"tony_corwin@mohr.example">
 #         <50><"bernita@turcotte-jacobi.test">
 # Question 2:
-latest_intro_course = Course.where(trimester_id: 5) #filter for courses in the latest semester
-mentor_ids = Enrollment.where(course_id: latest_intro_course, final_grade: nil).pluck(:id) #find enrollment ids for students with no final grade yet in a course
+latest_intro_courses = Course.where(trimester_id: 5) #filter for courses in the latest semester
+mentor_ids = Enrollment.where(course_id: latest_intro_courses, final_grade: nil).pluck(:id) #find enrollment ids for students with no final grade yet in a course
 filtered_ids = MentorEnrollmentAssignment.where(enrollment_id: mentor_ids).pluck(:mentor_id) #filter for mentor ids
 Mentor.where(id: filtered_ids).pluck(:email) #find associated emails with mentor_id
 # Answer: ["earle.jakubowski@damore.test", "terrence.robel@cremin.test", "beaulah_huel@huel.example"]
