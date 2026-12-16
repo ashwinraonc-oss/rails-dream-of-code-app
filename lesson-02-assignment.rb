@@ -1,0 +1,88 @@
+#Question 1
+
+spring2026_trimester_id = Trimester.find_by(term: 'Spring', year: '2026').id #find spring 2026 trimester id
+CodingClass.all.each do |coding_class| #loop through each record in CodingClasses
+    Course.create(coding_class_id: coding_class.id, trimester_id: spring2026_trimester_id, max_enrollment: 25) #create record in Course with Spring 2026 trimester id and coding class id
+end
+
+#Question 2
+available_mentor = nil #making global variable for an available mentor
+
+Mentor.all.each do |mentor| #loop through Mentors and find one that has at most 2 assignments
+    student_count = MentorEnrollmentAssignment.where(mentor_id: mentor.id).count
+    if student_count <= 2
+        available_mentor = mentor.id
+        break
+    end
+end
+
+new_student_id = Student.create!(first_name: 'Shwin', last_name: 'Ra', email: 'shwinra@gmail.com').id #create new student and save id
+intro_spring2026_course_id = Course.find_by(coding_class_id: 1, trimester_id: 8).id #find intro spring 2026 course
+new_student_enrollment_id = Enrollment.create!(course_id: intro_spring2026_course_id, student_id: new_student_id, final_grade: nil).id #create and save new enrollment for student
+MentorEnrollmentAssignment.create(mentor_id: available_mentor, enrollment_id: new_student_enrollment_id) #assign mentor to student
+
+#Question 3
+#General idea of application (subject to change):
+    #Guitar designing app - an app to help people design their dream guitar
+#Who are the users of your application?
+    #The users would be people who want to design a guitar
+#What are the core user scenarios of features of your app?
+    #The core features of the app would be creating each part of a guitar and updating each part's attributes, such as Color, Shape, Finish, Materal, String Type, etc.
+    #The user can create multiple Guitars and have each one saved to their id
+    #The user can change the Color, Shape, Material of the Body
+    #The user can change the Color, Finish, and Material of the Neck
+    #The user can change the Number, and Type of the Pickups
+    #The user can change the color of the Tuner pegs
+    #The user can change the gauge (38, 42, 46, 52, or 49) and the string type (nylon or metal) of the Strings
+    #The user can delete a guitar design they no longer want
+    #The user can view all of the guitar designs they have created
+    #The user can name each design
+#Describe the process or flow?
+    #A user starts with a default value for each guitar part (body, neck, pickups, strings, tuner pegs), then has the ability to change each part to their liking by editing the attributes mentioned before.
+
+#Question 4
+#Possible Models/Tables:
+    # - guitars
+    #     - id (int)
+    #     - name (string)
+    #     - user_id (int)
+    # - bodies
+    #     - id (int)
+    #     - guitar_id (int)
+    #     - color (string)
+    #     - shape (string)
+    #     - material (string)
+    # - necks
+    #     - id (int)
+    #     - guitar_id (int)
+    #     - color (string)
+    #     - finish (string)
+    #     - material (string)
+    # - pickups
+    #     - id (int)
+    #     - guitar_id (int)
+    #     - pickup_type (string)
+    #     - pickup_number (int)
+    # - tuner_pegs
+    #     - id (int)
+    #     - guitar_id (int)
+    #     - color (string)
+    # - guitar_strings
+    #     - id (int)
+    #     - guitar_id (int)
+    #     - string_type (string)
+    #     - gauge (int)
+    # - users
+    #     - id (int)
+    #     - name (string)
+    #Relationships:
+        #User has many :guitars / Guitar belongs_to :user
+        #Guitar has_one :body / Body belongs_to :guitar
+        #Guitar has_one :neck
+        #Guitar has_one :pickup
+        #Guitar has_one :guitar_string
+        #Guitar has_one :tuner_peg
+        
+    
+
+
