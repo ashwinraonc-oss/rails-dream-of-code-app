@@ -2,11 +2,15 @@
 
 spring2026_trimester_id = Trimester.find_by(term: 'Spring', year: '2026').id #find spring 2026 trimester id
 CodingClass.all.each do |coding_class| #loop through each record in CodingClasses
-    Course.create(coding_class_id: coding_class.id, trimester_id: spring2026_trimester_id, max_enrollment: 25) #create record in Course with Spring 2026 trimester id and coding class id
+    Course.create!(coding_class_id: coding_class.id, trimester_id: spring2026_trimester_id, max_enrollment: 25) #create record in Course with Spring 2026 trimester id and coding class id
+end
+
+Course.where(trimester_id: spring2026_trimester_id).each do |course|
+  puts "Course #{course.id}: coding_class_id=#{course.coding_class_id}, trimester_id=#{course.trimester_id}, max_enrollment=#{course.max_enrollment}"
 end
 
 #Question 2
-available_mentor = nil #making global variable for an available mentor
+available_mentor = nil #making variable for an available mentor
 
 Mentor.all.each do |mentor| #loop through Mentors and find one that has at most 2 assignments
     student_count = MentorEnrollmentAssignment.where(mentor_id: mentor.id).count
@@ -19,7 +23,12 @@ end
 new_student_id = Student.create!(first_name: 'Shwin', last_name: 'Ra', email: 'shwinra@gmail.com').id #create new student and save id
 intro_spring2026_course_id = Course.find_by(coding_class_id: 1, trimester_id: 8).id #find intro spring 2026 course
 new_student_enrollment_id = Enrollment.create!(course_id: intro_spring2026_course_id, student_id: new_student_id, final_grade: nil).id #create and save new enrollment for student
-MentorEnrollmentAssignment.create(mentor_id: available_mentor, enrollment_id: new_student_enrollment_id) #assign mentor to student
+MentorEnrollmentAssignment.create!(mentor_id: available_mentor, enrollment_id: new_student_enrollment_id) #assign mentor to student
+
+p Student.find(new_student_id)
+p Enrollment.find(new_student_enrollment_id)
+p MentorEnrollmentAssignment.find_by(enrollment_id: new_student_enrollment_id)
+p Mentor.find(available_mentor)
 
 #Question 3
 #General idea of application (subject to change):
