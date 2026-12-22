@@ -1,5 +1,7 @@
 #Question 1
 
+Trimester.create(year: '2026', term: 'Spring', application_deadline: '2026-02-15', start_date: "2026-03-01", end_date: "2026-06-30")
+
 spring2026_trimester_id = Trimester.find_by(term: 'Spring', year: '2026').id #find spring 2026 trimester id
 CodingClass.all.each do |coding_class| #loop through each record in CodingClasses
     Course.create!(coding_class_id: coding_class.id, trimester_id: spring2026_trimester_id, max_enrollment: 25) #create record in Course with Spring 2026 trimester id and coding class id
@@ -10,25 +12,28 @@ Course.where(trimester_id: spring2026_trimester_id).each do |course|
 end
 
 #Question 2
-available_mentor = nil #making variable for an available mentor
+mentor_frank = Mentor.create!(first_name: "Frank", last_name: "Smith", email: "frank.smith@test.com") #Add mentor
+
+available_mentor_id = nil #making variable for an available mentor
 
 Mentor.all.each do |mentor| #loop through Mentors and find one that has at most 2 assignments
     student_count = MentorEnrollmentAssignment.where(mentor_id: mentor.id).count
     if student_count <= 2
-        available_mentor = mentor.id
+        available_mentor_id = mentor.id
         break
     end
 end
 
 new_student_id = Student.create!(first_name: 'Shwin', last_name: 'Ra', email: 'shwinra@gmail.com').id #create new student and save id
-intro_spring2026_course_id = Course.find_by(coding_class_id: 1, trimester_id: 8).id #find intro spring 2026 course
+intro_class_id = CodingClass.find_by!(title: 'Intro to Programming').id
+intro_spring2026_course_id = Course.find_by!(coding_class_id: intro_class_id, trimester_id: spring2026_trimester_id).id #find intro spring 2026 course
 new_student_enrollment_id = Enrollment.create!(course_id: intro_spring2026_course_id, student_id: new_student_id, final_grade: nil).id #create and save new enrollment for student
-MentorEnrollmentAssignment.create!(mentor_id: available_mentor, enrollment_id: new_student_enrollment_id) #assign mentor to student
+MentorEnrollmentAssignment.create!(mentor_id: available_mentor_id, enrollment_id: new_student_enrollment_id) #assign mentor to student
 
 p Student.find(new_student_id)
 p Enrollment.find(new_student_enrollment_id)
 p MentorEnrollmentAssignment.find_by(enrollment_id: new_student_enrollment_id)
-p Mentor.find(available_mentor)
+p Mentor.find(available_mentor_id)
 
 #Question 3
 #General idea of application (subject to change):
@@ -40,7 +45,7 @@ p Mentor.find(available_mentor)
     #The user can create multiple Guitars and have each one saved to their id
     #The user can change the Color, Shape, Material of the Body
     #The user can change the Color, Finish, and Material of the Neck
-    #The user can change the Number, and Type of the Pickups
+    #The user can change the Type of the Pickups, and the location of them (bridge or neck)
     #The user can change the color of the Tuner pegs
     #The user can change the gauge (38, 42, 46, 52, or 49) and the string type (nylon or metal) of the Strings
     #The user can delete a guitar design they no longer want
@@ -71,7 +76,7 @@ p Mentor.find(available_mentor)
     #     - id (int)
     #     - guitar_id (int)
     #     - pickup_type (string)
-    #     - pickup_number (int)
+    #     - location (string)
     # - tuner_pegs
     #     - id (int)
     #     - guitar_id (int)
@@ -85,10 +90,10 @@ p Mentor.find(available_mentor)
     #     - id (int)
     #     - name (string)
     #Relationships:
-        #User has many :guitars / Guitar belongs_to :user
+        #User has_many :guitars / Guitar belongs_to :user
         #Guitar has_one :body / Body belongs_to :guitar
         #Guitar has_one :neck
-        #Guitar has_one :pickup
+        #Guitar has_many :pickups
         #Guitar has_one :guitar_string
         #Guitar has_one :tuner_peg
         
